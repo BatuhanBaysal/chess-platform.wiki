@@ -1,62 +1,70 @@
 Welcome to the chess-platform wiki!
+
 # Chess Platform Documentation
 
-Welcome to the official documentation for the **Chess Platform**. This project is a production-ready, full-stack chess application built with modern engineering standards.
+Welcome to the official documentation for the **Chess Platform**. This project is a production-ready, full-stack real-time chess ecosystem evolving into an **AI-Powered Chess Analytics Platform (v2.0.0)** built with modern engineering standards.
 
 ## 📌 Project Overview
-The Chess Platform is designed to provide a high-performance, real-time chess experience. It leverages **Hexagonal Architecture** on the backend and a **Component-Driven** approach on the frontend to ensure scalability and maintainability.
+The Chess Platform is designed to provide a high-performance, real-time chess and training experience. It leverages **Hexagonal Architecture** on the backend and a **Feature-Based Modular** approach on the frontend to ensure scalability, maintainability, and absolute game integrity.
 
 ## 📖 Table of Contents
 1. [Getting Started](#-getting-started)
 2. [Architecture](#-architecture)
 3. [Tech Stack](#-tech-stack)
-4. [Backend API Documentation](#-backend-api-documentation)
-5. [Frontend Structure](#-frontend-structure)
+4. [Backend API Documentation & AI Engine](#-backend-api-documentation--ai-engine)
+5. [Frontend Structure & Analytics UI](#-frontend-structure--analytics-ui)
 6. [Deployment & Infrastructure](#-deployment--infrastructure)
 
 ---
 
 ## 🚀 Getting Started
-*Prerequisites: Java 17+, Maven, Node.js 20+, Docker.*
+*Prerequisites: Java 17+, Maven, Node.js 20+, Docker, Stockfish UCI Binary.*
 
 1. **Clone the repository:** `git clone https://github.com/BatuhanBaysal/chess-platform.git`
 2. **Environment:** Configure your `.env` files based on the `.env.example` templates.
-3. **Run:** Use `docker-compose up` to spin up the entire stack including PostgreSQL and Redis.
+3. **Run:** Use `docker compose --profile core up -d` to spin up the entire stack including PostgreSQL, Redis, and Backend/Frontend services.
 
 ---
 
 ## 🏗️ Architecture
-The platform follows **Clean Architecture** principles:
-* **Backend:** Hexagonal (Ports & Adapters) architecture separating domain logic from infrastructure.
-* **Frontend:** Feature-based modular structure with centralized state management using custom hooks.
+The platform follows strict architectural principles:
+* **Backend:** Hexagonal (Ports & Adapters) architecture separating core domain logic (FIDE rules & Stockfish UCI wrapper) from infrastructure.
+* **Frontend:** Feature-based modular structure with centralized state management (`useChess` hook) and atomic component design.
+* **Single Source of Truth (SSOT):** The backend acts as the absolute authority for move validation, state transitions, and engine evaluations.
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Category | Technology |
-| :--- | :--- |
-| **Core** | Java 17, Spring Boot 3.4.6, React 19, TypeScript |
-| **Database** | PostgreSQL, Redis (Redisson) |
-| **Real-time** | WebSocket (StompJS/SockJS) |
-| **Build/Ops** | Maven, Docker, Nginx, GitHub Actions |
+| Category | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Core** | Java 17, Spring Boot 3.4.6, React 19, TypeScript | Type-safe business logic and UI architecture. |
+| **Chess Engine** | Stockfish (UCI Protocol) | Single-player AI matches and real-time game analysis. |
+| **Database** | PostgreSQL, Redis (Redisson), Liquibase | Persistence, distributed locking, and schema migrations. |
+| **Real-time** | WebSocket (StompJS/SockJS) | Low-latency move broadcasting and throttled evaluation streaming. |
+| **Observability** | LGTM Stack (Loki, Grafana, Tempo, Prometheus) | System health, metrics, and distributed tracing. |
+| **Quality & Ops** | Maven, Docker, SonarQube, GitHub Actions | Containerization, quality gates, and CI/CD pipelines. |
 
 ---
 
-## 🔌 Backend API Documentation
-The backend exposes two primary communication channels:
-* **REST API:** Handles authentication, lobby management, and user statistics.
-* **WebSocket:** Facilitates real-time game updates and move broadcasting.
+## 🔌 Backend API Documentation & AI Engine
+The backend exposes primary communication channels and internal computational services:
+* **REST API:** Handles authentication, lobby management, game session initialization, and user statistics (including `/api/game/vs-ai`).
+* **WebSocket:** Facilitates real-time game updates, move broadcasting, and throttled streaming of live engine evaluations.
+* **Stockfish Integration:** A Java-based `StockfishService` wrapper managing UCI protocol process communication, search depths, difficulty configuration, and blunder detection.
 
 ---
 
-## 🎨 Frontend Structure
-Built as a **Single Page Application (SPA)** using Vite 7 and Tailwind CSS v4. It utilizes `dnd-kit` for intuitive drag-and-drop mechanics and ensures a responsive design across all devices.
+## 🎨 Frontend Structure & Analytics UI
+Built as a **Single Page Application (SPA)** using Vite and Tailwind CSS:
+* **Play vs AI Controls:** Dedicated main menu integration allowing users to select difficulty and launch single-player matches.
+* **Real-Time Analytics Panel:** Interactive evaluation bar, automated blunder/mistake detection highlights, and hint mechanisms driven by backend telemetry.
+* **Component-Driven:** Utilizes `dnd-kit` for fluid drag-and-drop mechanics and custom hooks for synchronized state management.
 
 ---
 
 ## 🚢 Deployment & Infrastructure
 The project is optimized for **Production** via:
-* **Multi-stage Docker Builds:** Minimizing image footprint and maximizing security.
-* **Observability:** Integrated with Micrometer and Prometheus for system health monitoring.
-* **CI/CD:** Automated testing and dependency updates via GitHub Actions and Dependabot.
+* **Multi-stage Docker Builds:** Minimizing image footprint and maximizing security across backend and frontend containers.
+* **Resilient Orchestration:** Docker Compose profiles (`core` and `monitoring`) ensuring deterministic service startup and zero-fail dependencies.
+* **Observability & QA:** Fully integrated with the LGTM stack for runtime metrics and SonarQube Quality Gates for mechanized code hygiene.

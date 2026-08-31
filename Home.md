@@ -1,11 +1,9 @@
-Welcome to the chess-platform wiki!
-
 # Chess Platform Documentation
 
-Welcome to the official documentation for the **Chess Platform**. This project is a production-ready, full-stack real-time chess ecosystem evolving into an **AI-Powered Chess Analytics Platform (v2.0.0)** built with modern engineering standards.
+Welcome to the official documentation for the **Chess Platform**. This project is a production-ready, full-stack real-time chess ecosystem evolved into an **Enterprise-Grade AI-Powered Chess Analytics Platform (v2.1.0)** built with modern engineering standards and performance optimizations.
 
 ## 📌 Project Overview
-The Chess Platform is designed to provide a high-performance, real-time chess and training experience. It leverages **Hexagonal Architecture** on the backend and a **Feature-Based Modular** approach on the frontend to ensure scalability, maintainability, and absolute game integrity.
+The Chess Platform is designed to provide a high-performance, real-time chess and training experience. It leverages **Hexagonal Architecture** on the backend and a **Feature-Based Modular** approach on the frontend to ensure scalability, maintainability, absolute game integrity, and production readiness.
 
 ## 📖 Table of Contents
 1. [Getting Started](#-getting-started)
@@ -43,7 +41,7 @@ The platform follows strict architectural principles:
 | **Database** | PostgreSQL, Redis (Redisson), Liquibase | Persistence, distributed locking, and schema migrations. |
 | **Real-time** | WebSocket (StompJS/SockJS) | Low-latency move broadcasting and throttled evaluation streaming. |
 | **Observability** | LGTM Stack (Loki, Grafana, Tempo, Prometheus) | System health, metrics, and distributed tracing. |
-| **Quality & Ops** | Maven, Docker, SonarQube, GitHub Actions | Containerization, quality gates, and CI/CD pipelines. |
+| **Quality & Ops** | Maven, Docker, SonarQube, GitHub Actions | Containerization, quality gates, enterprise refactoring, and CI/CD pipelines. |
 
 ---
 
@@ -67,4 +65,4 @@ Built as a **Single Page Application (SPA)** using Vite and Tailwind CSS:
 The project is optimized for **Production** via:
 * **Multi-stage Docker Builds:** Minimizing image footprint and maximizing security across backend and frontend containers.
 * **Resilient Orchestration:** Docker Compose profiles (`core` and `monitoring`) ensuring deterministic service startup and zero-fail dependencies.
-* **Observability & QA:** Fully integrated with the LGTM stack for runtime metrics and SonarQube Quality Gates for mechanized code hygiene.
+* **Observability & QA:** Fully integrated with the LGTM stack for runtime metrics and SonarQube Quality Gates for mechanized code hygiene and enterprise refactoring standards.
